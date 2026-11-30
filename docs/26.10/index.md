@@ -773,7 +773,7 @@ GNOME 51 removes the ability to log into your user account using the fingerprint
 
 Once logged in, you can unlock your screen using a fingerprint as expected.
 
-The reason for this change is the fact that fingerprint authentication doesn't unlock your keyring by default. For details, see [the upstream discussion](https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/9478).
+The reason for this change is the fact that fingerprint authentication doesn't unlock your keyring by default. For details, see [the upstream GDM changelog](https://download.gnome.org/sources/gdm/51/gdm-51.0.news).
 
 ### Server changes
 

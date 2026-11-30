@@ -767,6 +767,14 @@ GNOME 51 removes support in Settings for connecting to Wi-Fi networks that use W
 
 WEP is an obsolete and insecure wireless security standard. Use a network configured with a modern security protocol instead.
 
+#### You can no longer log in using a fingerprint
+
+GNOME 51 removes the ability to log into your user account using the fingerprint scanner. You must enter your password to proceed.
+
+Once logged in, you can unlock your screen using a fingerprint as expected.
+
+The reason for this change is the fact that fingerprint authentication doesn't unlock your keyring by default. For details, see [the upstream discussion](https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/9478).
+
 ### Server changes
 
 #### OpenSSH split between two packages

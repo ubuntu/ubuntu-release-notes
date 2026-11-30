@@ -461,7 +461,7 @@ mail_utf8_extensions=yes and imap4rev2_enabled=yes to enable them in config.
 * pop3-login: proxy - Add support for XCLIENT DESTIP and DESTPORT
 * submission-login: proxy - Add support for XCLIENT DESTIP and DESTPORT
 
-### exim4 4.99.4
+#### exim4 4.99.4
 
 Exim is a mail transfer agent (MTA) for Unix systems. It is highly configurable, with
 a flexible ACL and routing language. It supports TLS, DKIM, DMARC, PROXY protocol,

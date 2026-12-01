@@ -68,6 +68,9 @@ To upgrade from a previous Ubuntu release, refer to the [Ubuntu Desktop](https:/
 
 ### System changes
 
+#### Ghostscript
+
+`ghostscript` is no longer compiled with OCR support. `ghostscript` is in `main` and cannot depend on `tesseract` from `universe`, so a copy of `tesseract` was vendored in `ghostscript`'s source package, but this workaround has been removed for security and maintainability reasons.
 
 ## Deprecated features
 

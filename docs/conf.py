@@ -12,9 +12,8 @@ import yaml
 # A complete list of built-in Sphinx configuration values:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
-# The Sphinx Stack uses the Canonical Sphinx theme to keep all documentation consistent
-# and on brand:
-# https://github.com/canonical/canonical-sphinx
+# The Sphinx Stack uses the Ulwazi theme:
+# https://github.com/canonical/ulwazi
 
 #######################
 # Project information #
@@ -47,6 +46,9 @@ ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 # TODO: To customise the favicon, uncomment and update the next line.
 # html_favicon = "_dev/_static/favicon.png"
 
+# The theme for the HTML output
+html_theme = "ulwazi"
+
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
 html_context = {
@@ -68,7 +70,7 @@ html_context = {
     # each page.
     "github_url": "https://github.com/ubuntu/ubuntu-release-notes",
     # Docs branch in the repo; used in links for viewing the source files
-    "repo_default_branch": "main",
+    "repo_branch": "main",
     # Docs location in the repo; used in links for viewing the source files
     "repo_folder": "/docs/",
     # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
@@ -112,21 +114,14 @@ html_extra_path = []
 #     tags.add("openapi")
 #     html_extra_path.append("how-to/assets/openapi.yaml")
 
-# TODO: To enable the edit button on pages, uncomment and change the link to a
-# public repository on GitHub or Launchpad. Any of the following link domains
-# are accepted:
-# - https://github.com/example-org/example"
-# - https://launchpad.net/example
-# - https://git.launchpad.net/example
-#
-html_theme_options = {
-    "source_edit_link": "https://github.com/ubuntu/ubuntu-release-notes",
-}
 
 # Project slug
 # TODO: If your documentation is hosted on https://documentation.ubuntu.com/,
 #       uncomment and set to the RTD slug.
 slug = "release-notes"
+
+# Apply modern PDF styling and configuration
+set_modern_pdf_config = True
 
 #######################
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
@@ -406,30 +401,28 @@ linkcheck_workers = 20
 #   - linkify
 myst_enable_extensions = {
     "colon_fence",
+    "substitution",
+    "deflist",
+    "linkify",
 }
 
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
 extensions = [
-    "canonical_sphinx",
-    "notfound.extension",
+    "ulwazi",
+    "myst_parser",
     "sphinx_design",
     "sphinx_rerediraffe",
-    "sphinx_reredirects",
-    "sphinx_tabs.tabs",
     "sphinxcontrib.jquery",
     "sphinxext.opengraph",
     "sphinx_config_options",
-    "sphinx_contributor_listing",
-    "sphinx_filtered_toctree",
     "sphinx_llm.txt",
+    "sphinx_modern_pdf_style",
     "sphinx_related_links",
     "sphinx_roles",
     "sphinx_terminal",
-    "sphinx_ubuntu_images",
     "sphinx_youtube_links",
     "sphinxcontrib.cairosvgconverter",
-    "sphinx_last_updated_by_git",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
     "sphinx_timeline",
@@ -440,6 +433,7 @@ exclude_patterns = [
     "reuse/*-template.md",
     ".venv*",
     "template",
+    "_dev",
 ]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.

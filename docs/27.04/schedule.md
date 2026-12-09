@@ -72,7 +72,7 @@ If you’re planning a change that might have a disruptive effect on the archive
 | 18 | February 18 |  |
 | 19 | February 25 |  |
 | **March 2027** |  |  |
-| 20 | March 04 |  |
+| 20 | March 04 | Rebuild of binary Rust crates |
 | 21 | March 11 |  |
 | 22 | March 18 |  |
 | 23 | March 25 |  |

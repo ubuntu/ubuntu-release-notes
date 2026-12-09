@@ -34,7 +34,7 @@ copyright = f"{datetime.date.today().year}"
 html_title = project
 
 # Documentation website URL
-ogp_site_url = "https://documentation.ubuntu.com/release-notes/"
+ogp_site_url = os.environ.get("READTHEDOCS_CANONICAL_URL", "/")
 
 # Preview name of the documentation website
 ogp_site_name = project
@@ -43,76 +43,37 @@ ogp_site_name = project
 ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
-# TODO: To customise the favicon, uncomment and update the next line.
-# html_favicon = "_dev/_static/favicon.png"
+html_favicon = "_static/favicon.png"
 
 # The theme for the HTML output
 html_theme = "ulwazi"
 
-# Dictionary of values to pass into the Sphinx context for all pages:
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
+# Dictionary of values to pass into every page's template.
 html_context = {
-    # Product page URL; can be different from product docs URL
-    "product_page": "ubuntu.com",
-    # Product tag image; the orange part of your logo, shown in the page header
-    # 'product_tag': '_static/tag.png',
-    # Your Discourse instance URL
-    # NOTE: If set, adding ':discourse: 123' to an .rst file
-    #       will add a link to Discourse topic 123 at the bottom of the page.
+    # Community links for the 'Resources' dropdown menu.
     "discourse": "https://discourse.ubuntu.com",
-    # Your Mattermost channel URL
-    # "mattermost": "https://chat.canonical.com/canonical/channels/documentation",
     "mattermost": "",
-    # Your Matrix channel URL
     "matrix": "https://matrix.to/#/#release:ubuntu.com",
-    # Your documentation GitHub repository URL. If set, links for viewing the
-    # documentation source files and creating GitHub issues are added at the bottom of
-    # each page.
     "github_url": "https://github.com/ubuntu/ubuntu-release-notes",
     # Docs branch in the repo; used in links for viewing the source files
     "repo_branch": "main",
     # Docs location in the repo; used in links for viewing the source files
     "repo_folder": "/docs/",
-    # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
-    # Valid options: none, prev, next, both
-    # "sequential_nav": "both",
-    # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": True,
-    # Required for feedback button
-    "github_issues": "enabled",
-    # Passes the top-level 'author' value to the theme
+    "default_source_extension": ".md",
+    # Feedback and edit/view links require a valid `github_url`.
+    "feedback": True,
+    # Brand configuration for the leftmost entry in the banner
+    "logo_title": "Ubuntu",
+    "logo_link_URL": "https://ubuntu.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+    # License information to be rendered in the footer
     "author": author,
-    # Documentation license information
     "license": {
         # The documentation content is licensed under CC-BY-SA 3.0
         "name": "CC-BY-SA-3.0",
         "url": "https://github.com/ubuntu/ubuntu-release-notes/blob/main/LICENSE",
     },
-    # Links for the "Ubuntu docs" dropdown in the site header
-    #  - comment out "your" docs set, duh! ;-)
-    "ubuntu_docs": [
-        # {"title": "Ubuntu release notes", "url": "https://documentation.ubuntu.com/release-notes/"},
-        {"title": "Ubuntu Desktop", "url": "https://documentation.ubuntu.com/desktop/"},
-        {"title": "Ubuntu Server", "url": "https://ubuntu.com/server/docs/"},
-        {
-            "title": "Ubuntu on WSL",
-            "url": "https://documentation.ubuntu.com/wsl/latest/",
-        },
-        {
-            "title": "Ubuntu for developers",
-            "url": "https://documentation.ubuntu.com/ubuntu-for-developers/",
-        },
-        {"title": "Ubuntu project", "url": "https://documentation.ubuntu.com/project/"},
-        {"title": "Ubuntu Pro", "url": "https://documentation.ubuntu.com/pro/"},
-    ],
 }
-
-html_extra_path = []
-
-# Allow opt-in build of the OpenAPI "Hello" example so docs stay clean by default.
-# if os.getenv("OPENAPI", ""):
-#     tags.add("openapi")
-#     html_extra_path.append("how-to/assets/openapi.yaml")
 
 
 # Project slug
@@ -148,7 +109,6 @@ sitemap_excludes = [
 ################################
 
 html_static_path = ["_static"]
-templates_path = ["_templates"]
 
 #############
 # Redirects #
@@ -179,9 +139,16 @@ llms_txt_description = textwrap.dedent(
     """
 )
 
-# Suppress warnings for nodes that sphinx-llm does not know how to handle
-# (for example, nodes produced by the sphinx-timeline extension).
-llms_txt_suppress_unknown_node_warnings = True
+# Generate an 'llms-full.txt' file containing all of the documentation content
+llms_txt_full_build = True
+
+llms_txt_suppress_unknown_node_warnings = [
+    "admonition",
+    "hlist",
+    "manpage",
+    "PassthroughTextElement",
+    "TimelineDiv",
+]
 
 # The base URL for references built by sphinx-markdown-builder.
 if os.environ.get("READTHEDOCS"):
@@ -437,12 +404,15 @@ exclude_patterns = [
 ]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.
-html_css_files = ["custom.css"]
+html_css_files = [
+    "custom.css",
+    "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
+]
 
 # Adds custom JavaScript files, located remotely or in 'html_static_path'.
-# html_js_files = [
-#     "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
-# ]
+html_js_files = [
+    "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
+]
 
 # Appends extra markup to the end of every document written in reST
 rst_epilog = """
@@ -450,9 +420,6 @@ rst_epilog = """
 .. include:: /reuse/substitutions.txt
 """
 
-# Feedback button at the top; enabled by default
-# TODO: Disable the button if your project is unsuitable for public feedback.
-# disable_feedback_button = True
 
 # Your manpage URL
 # NOTE: If set, adding ':manpage:' to an .rst file
@@ -476,9 +443,6 @@ rst_prolog = """
     :class: vale-ignore
 """
 
-# Workaround for https://github.com/canonical/canonical-sphinx/issues/34
-if "discourse_prefix" not in html_context and "discourse" in html_context:
-    html_context["discourse_prefix"] = html_context["discourse"] + "/t/"
 
 # Workaround for substitutions.yaml
 if os.path.exists("./reuse/substitutions.yaml"):

@@ -6,7 +6,6 @@ Release notes contain specific upgrade instructions for that particular release.
 
 :::{toctree}
 :hidden:
-:maxdepth: 2
 :caption: Supported LTS releases
 
 26.04 LTS (Resolute Raccoon) <26.04/index>
@@ -16,7 +15,6 @@ Release notes contain specific upgrade instructions for that particular release.
 
 :::{toctree}
 :hidden:
-:maxdepth: 2
 :caption: Supported interim releases
 
 26.10 (Stonking Stingray) <26.10/index>
@@ -24,7 +22,6 @@ Release notes contain specific upgrade instructions for that particular release.
 
 :::{toctree}
 :hidden:
-:maxdepth: 2
 :caption: Currently in development
 
 27.04 (Tenacious T-Rex) <27.04/index>
@@ -32,7 +29,6 @@ Release notes contain specific upgrade instructions for that particular release.
 
 :::{toctree}
 :hidden:
-:maxdepth: 2
 :caption: Other releases
 
 Future releases <future>
@@ -41,7 +37,6 @@ Older releases <archive>
 
 :::{toctree}
 :hidden:
-:maxdepth: 2
 
 Contribute to release notes <contribute>
 :::

@@ -1155,3 +1155,17 @@ This release includes the following known vulnerabilities. Please, review their 
 With the newly supported AMD ROCm AI/ML infrastructure, Blender tests currently do not pass on the `gfx908` GPU platform The platform is the basis for AMD Instinct MI100 accelerators. 
 
 We're investigating the issue.
+
+### Other issues
+
+#### tmux
+
+One of the libraries that tmux 3.6 uses changed its protocol. This means that
+upgrading your system to Ubuntu 26.04 in a tmux session may result in an `open
+terminal failed: not a terminal` error when trying to re-attach to the session.
+A reboot at this point may leave the user system in an unknown state.
+
+Users should avoid running `do-release-upgrade` in a tmux session to upgrade to
+26.04. This issue is being tracked in
+[LP: #2168396](https://bugs.launchpad.net/ubuntu/+source/tmux/+bug/2168396),
+and `do-release-upgrade` should prevent such use cases to happen in the future.

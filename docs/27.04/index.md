@@ -31,6 +31,10 @@ For details, see [Ubuntu release cycle](https://ubuntu.com/about/release-cycle).
 
 To upgrade from a previous Ubuntu release, refer to the [Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/latest/how-to/upgrade-ubuntu-desktop/) or [Ubuntu Server](https://ubuntu.com/server/docs/how-to/software/upgrade-your-release/) guide.
 
+:::{note}
+Upgrades are usually enabled a couple of days to a few weeks after the release is out, once the upgrade process is deemed stable.
+:::
+
 ## New features and improvements
 
 ### Desktop features
